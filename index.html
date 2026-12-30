@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>타임테이커</title>
+<title>タイムテイカー</title>
 <meta name="claude:search" content="Time Taker: a one-on-one 3D game of tag against the computer in a bright indoor arena whose floor, walls and ceiling are running tracks, each its own colour. One runner is the red chaser, the other the white time taker holding a red baton; both wear numbered bibs, run on every surface and teleport between them with one button. The time taker must last five minutes, and each golden pocket watch it picks up takes ten seconds off the clock; the chaser must tag it three times, a whistle and a lost baton each time.">
-<style>:root{--lob-ink:#101217;--lob-ink-up:#23262e;--lob-line:#2c2f37;--lob-white:#fdfcf7;--lob-ink-on-rule:#15161a;--lob-rule:#f1dc7a;--lob-dim:#b9b08a;--lob-text:#e9e3c8;--lob-shadow:#00000073;--lob-shadow-deep:#000000bf;--lob-glass:color-mix(in srgb, var(--lob-ink) 72%, transparent);--lob-glass-up:color-mix(in srgb, var(--lob-ink-up) 72%, transparent);--lob-glass-thin:color-mix(in srgb, var(--lob-ink) 44%, transparent);--lob-veil:color-mix(in srgb, var(--lob-ink) 42%, transparent)}html,body{background:#101217;height:100%;margin:0;overflow:hidden}body{font-variant-numeric:tabular-nums;color:#f6f3e6;font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif}canvas{display:block}#stage{position:fixed;inset:0}.layer{display:none;position:fixed;inset:0}.layer.on{display:flex}#hud{pointer-events:none}#board{white-space:nowrap;border-top:.45vh solid #f1dc7a;align-items:stretch;height:5.8vh;font-weight:800;line-height:1;display:flex;position:absolute;top:2.4vh;left:50%;transform:translate(-50%);box-shadow:0 .5vh 1.4vh #00000073}#board .side{letter-spacing:.04em;align-items:center;gap:1.2vh;padding:0 2.2vh;font-size:3vh;display:flex}#board .pol{color:#fff;background:#c8231c;justify-content:center;min-width:9vh}#board .thf{color:#15161a;background:#f3f1ea}#clock{color:#fff;letter-spacing:.05em;background:#101217;justify-content:center;align-items:center;min-width:13vh;padding:0 2vh;font-size:4.4vh;display:flex}#cut{color:#15161a;letter-spacing:.04em;opacity:0;background:#f1c232;margin-top:.7vh;padding:.5vh 1.6vh;font-size:3vh;position:absolute;top:100%;left:50%;transform:translate(-50%)}#cut.on{animation:cut var(--cut-time,1.2s) ease-out forwards}@keyframes cut{0%{opacity:0;transform:translate(-50%,-1vh)scale(1.35)}15%{opacity:1;transform:translate(-50%)scale(1)}75%{opacity:1;transform:translate(-50%)}to{opacity:0;transform:translate(-50%,.6vh)}}#batons{align-items:center;gap:.7vh;display:flex}.baton{background:linear-gradient(#ff6a5e,#c8231c 55%,#8e140f);border-radius:.55vh;width:3.4vh;height:1.1vh;transition:opacity .35s,transform .35s;transform:rotate(-30deg);box-shadow:0 .15vh #00000059}.baton.gone{opacity:0;transform:rotate(-30deg)translateY(-1.2vh)}#count{pointer-events:none;justify-content:center;align-items:center}#countNum{color:#fff;text-shadow:0 .8vh #c8231c,0 1.6vh 3vh #0009;font-size:26vh;font-weight:900;line-height:1}#countNum.pop{animation:.45s ease-out pop}@keyframes pop{0%{opacity:0;transform:scale(1.6)}to{opacity:1;transform:scale(1)}}@media (prefers-reduced-motion:reduce){#countNum.pop{animation:none}.baton{transition:none}#cut.on{opacity:1;animation:none}}.stats{background:#101217;border-top:.45vh solid #f1dc7a;gap:0;margin:2.4vh 0 1.2vh;display:flex;box-shadow:0 .5vh 1.4vh #00000073}.stats div{flex-direction:column;align-items:center;gap:.8vh;padding:1.6vh 3.6vh;display:flex}.stats div+div{border-left:.2vh solid #2c2f37}.stats b{color:#fff;font-size:5vh;line-height:1}.stats span{color:#b9b08a;font-size:2.2vh;font-weight:700}#minimap{border-radius:50%;position:absolute;bottom:3.4vh;right:3vw}#dark{pointer-events:none;opacity:0;background:#000;position:fixed;inset:0}#title{--u:min(1vh, 1.25vw);--menu-w:calc(var(--u) * 76);background:linear-gradient(to top, #1f6fd1 0 1.2vh, #1f9d55 1.2vh 2.4vh, #7b3fc4 2.4vh 3.6vh, #f08a1c 3.6vh 4.8vh, var(--lob-veil) 4.8vh);align-items:flex-start}#title>*{box-sizing:border-box;width:var(--menu-w);margin-left:calc(var(--lane-x,50%) - var(--menu-w) / 2)}#title h1{padding:0 0 calc(var(--u) * .6);color:var(--lob-white);font-size:calc(var(--u) * 12.5);letter-spacing:.04em;white-space:nowrap;overflow-wrap:break-word;-webkit-text-stroke:calc(var(--u) * 1.1) var(--lob-ink);paint-order:stroke fill;min-width:0;text-shadow:0 calc(var(--u) * .7) calc(var(--u) * 2.2) var(--lob-shadow-deep);margin-top:0;margin-bottom:0;font-weight:900;line-height:1.1}#title .names{padding:0 0 calc(var(--u) * 1.4);color:var(--lob-rule);font-size:calc(var(--u) * 2.6);letter-spacing:.22em;margin-top:0;margin-bottom:0;font-weight:800;line-height:1.3}#title .pitch{padding:0 0 calc(var(--u) * 1);color:var(--lob-white);font-size:calc(var(--u) * 4.6);text-wrap:balance;word-break:keep-all;-webkit-text-stroke:calc(var(--u) * .7) var(--lob-ink);paint-order:stroke fill;text-shadow:0 calc(var(--u) * .4) calc(var(--u) * 1.4) var(--lob-shadow-deep);margin-top:0;margin-bottom:0;font-weight:900;line-height:1.28}#title .menu{margin-top:calc(var(--u) * 2.4);flex-direction:column;align-items:stretch;display:flex}#title .menu .cap{padding:calc(var(--u) * .5) calc(var(--u) * 1.4);background:var(--lob-glass);color:var(--lob-dim);font-size:calc(var(--u) * 2.1);align-self:flex-start;font-weight:700;line-height:1.3}#title .menu.focus .cap{color:var(--lob-rule)}#title .menu.focus .cap:before{content:"";clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;width:.6em;height:.7em;margin-right:.4em;display:inline-block}#title .row{box-shadow:0 calc(var(--u) * .5) calc(var(--u) * 1.4) var(--lob-shadow);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:0;margin:0;display:grid}#title button{padding:calc(var(--u) * 1.5) calc(var(--u) * .5);background:var(--lob-glass);color:var(--lob-white);font-size:calc(var(--u) * 2.7);white-space:nowrap;border:0;border-radius:0;font-weight:800;line-height:1.2;position:relative}#title button+button{box-shadow:inset calc(var(--u) * .2) 0 0 var(--lob-line)}#title button:hover{background:var(--lob-glass-up)}#title button:active{transform:translateY(calc(var(--u) * .2))}#title button:focus-visible{outline:calc(var(--u) * .4) solid var(--lob-white);outline-offset:calc(var(--u) * .3);z-index:1}#title button:disabled{color:var(--lob-dim);cursor:not-allowed}#title .menu.focus button.sel{background:var(--lob-rule);color:var(--lob-ink-on-rule);box-shadow:none}#title .menu:not(.focus) button.sel{background:var(--lob-glass);color:var(--lob-rule);box-shadow:inset 0 calc(var(--u) * -.55) 0 var(--lob-rule)}#title .hint{margin-top:calc(var(--u) * 2.4);padding:calc(var(--u) * 1) calc(var(--u) * 2);background:var(--lob-glass-thin);color:var(--lob-white);font-size:calc(var(--u) * 2);text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .5) var(--lob-shadow-deep);justify-content:space-between;margin-bottom:0;font-weight:700;line-height:1.4;display:flex}#title .hint span+span{padding-left:calc(var(--u) * 2);border-left:calc(var(--u) * .2) solid var(--lob-line)}#title .keys{grid-template-columns:calc(var(--u) * 18) minmax(0, 1fr);gap:calc(var(--u) * .7) calc(var(--u) * 2);padding:calc(var(--u) * 1.6) calc(var(--u) * 2);background:var(--lob-glass-thin);color:var(--lob-text);font-size:calc(var(--u) * 1.9);text-align:left;text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .5) var(--lob-shadow-deep);margin-top:0;line-height:1.4;display:grid}#title .keys>span:nth-child(odd){color:var(--lob-rule);text-align:right;font-weight:700}#title .keys>span>span{display:block}#title details{background:var(--lob-glass-thin);text-align:left}#title details .keys{background:0 0;padding-top:0}#title summary{padding:calc(var(--u) * .9) calc(var(--u) * 2);border-top:calc(var(--u) * .2) solid var(--lob-line);color:var(--lob-white);font-size:calc(var(--u) * 1.9);cursor:pointer;text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .5) var(--lob-shadow-deep);justify-content:center;align-items:center;gap:.5em;font-weight:700;line-height:1.4;list-style:none;display:flex}#title summary::-webkit-details-marker{display:none}#title summary:before{content:"";clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;width:.6em;height:.7em}#title details[open] summary:before{transform:rotate(90deg)}#title summary:hover{color:var(--lob-rule)}#title summary:focus-visible{outline:calc(var(--u) * .4) solid var(--lob-white);outline-offset:calc(var(--u) * -.4)}.screen{text-align:center;background:#0c0e14c7;flex-direction:column;justify-content:center;align-items:center}.screen h1{letter-spacing:.08em;color:#f1dc7a;text-shadow:0 .6vh #2c2f37;margin:0 0 1vh;font-size:11vh}.screen h2{margin:0 0 1.5vh;font-size:8vh}.screen p{color:#e9e3c8;margin:.6vh 0;font-size:2.9vh}.screen .dim{color:#b9b08a;font-size:2.4vh}.row{justify-content:center;gap:1.6vh;margin:2.4vh 0 1vh;display:flex}button{font:inherit;color:#f6f3e6;cursor:pointer;background:#23262e;border:.35vh solid #4a4f5c;border-radius:1vh;padding:1.1vh 3vh;font-size:3vh;font-weight:700}button.sel{color:#15161a;background:#f1dc7a;border-color:#f1dc7a}button.go{background:#d42a22;border-color:#d42a22;margin-top:2vh;padding:1.4vh 5vh;font-size:3.6vh}#intro{pointer-events:none;background:#0c0e1473}#intro h2{text-shadow:0 .5vh #00000080;font-size:9vh}.pred{color:#ff5a4e}.food{color:#fff}#labels{pointer-events:none;justify-content:center;align-items:flex-end;gap:24vw;padding-bottom:8vh;font-size:4.5vh;font-weight:800}</style>
-  <script type="module" crossorigin src="./assets/index-BvvTt2NY.js"></script>
+<style>:root{--lob-ink:#101217;--lob-ink-up:#23262e;--lob-line:#2c2f37;--lob-white:#fdfcf7;--lob-ink-on-rule:#15161a;--lob-rule:#f1dc7a;--lob-dim:#b9b08a;--lob-text:#e9e3c8;--lob-shadow:#00000073;--lob-shadow-deep:#000000bf;--lob-glass:color-mix(in srgb, var(--lob-ink) 72%, transparent);--lob-glass-up:color-mix(in srgb, var(--lob-ink-up) 72%, transparent);--lob-glass-thin:color-mix(in srgb, var(--lob-ink) 44%, transparent);--lob-veil:color-mix(in srgb, var(--lob-ink) 42%, transparent)}html,body{background:#101217;height:100%;margin:0;overflow:hidden}body{font-variant-numeric:tabular-nums;color:#f6f3e6;font-family:Hiragino Sans,Hiragino Kaku Gothic ProN,Yu Gothic,Meiryo,Noto Sans JP,sans-serif}canvas{display:block}#stage{position:fixed;inset:0}.layer{display:none;position:fixed;inset:0}.layer.on{display:flex}#hud{pointer-events:none}#board{white-space:nowrap;border-top:.45vh solid #f1dc7a;align-items:stretch;height:5.8vh;font-weight:800;line-height:1;display:flex;position:absolute;top:2.4vh;left:50%;transform:translate(-50%);box-shadow:0 .5vh 1.4vh #00000073}#board .side{letter-spacing:.04em;align-items:center;gap:1.2vh;padding:0 2.2vh;font-size:3vh;display:flex}#board .pol{color:#fff;background:#c8231c;justify-content:center;min-width:9vh}#board .thf{color:#15161a;background:#f3f1ea}#clock{color:#fff;letter-spacing:.05em;background:#101217;justify-content:center;align-items:center;min-width:13vh;padding:0 2vh;font-size:4.4vh;display:flex}#cut{color:#15161a;letter-spacing:.04em;opacity:0;background:#f1c232;margin-top:.7vh;padding:.5vh 1.6vh;font-size:3vh;position:absolute;top:100%;left:50%;transform:translate(-50%)}#cut.on{animation:cut var(--cut-time,1.2s) ease-out forwards}@keyframes cut{0%{opacity:0;transform:translate(-50%,-1vh)scale(1.35)}15%{opacity:1;transform:translate(-50%)scale(1)}75%{opacity:1;transform:translate(-50%)}to{opacity:0;transform:translate(-50%,.6vh)}}#batons{align-items:center;gap:.7vh;display:flex}.baton{background:linear-gradient(#ff6a5e,#c8231c 55%,#8e140f);border-radius:.55vh;width:3.4vh;height:1.1vh;transition:opacity .35s,transform .35s;transform:rotate(-30deg);box-shadow:0 .15vh #00000059}.baton.gone{opacity:0;transform:rotate(-30deg)translateY(-1.2vh)}#count{pointer-events:none;justify-content:center;align-items:center}#countNum{color:#fff;text-shadow:0 .8vh #c8231c,0 1.6vh 3vh #0009;font-size:26vh;font-weight:900;line-height:1}#countNum.pop{animation:.45s ease-out pop}@keyframes pop{0%{opacity:0;transform:scale(1.6)}to{opacity:1;transform:scale(1)}}@media (prefers-reduced-motion:reduce){#countNum.pop{animation:none}.baton{transition:none}#cut.on{opacity:1;animation:none}}.stats{background:#101217;border-top:.45vh solid #f1dc7a;gap:0;margin:2.4vh 0 1.2vh;display:flex;box-shadow:0 .5vh 1.4vh #00000073}.stats div{flex-direction:column;align-items:center;gap:.8vh;padding:1.6vh 3.6vh;display:flex}.stats div+div{border-left:.2vh solid #2c2f37}.stats b{color:#fff;font-size:5vh;line-height:1}.stats span{color:#b9b08a;font-size:2.2vh;font-weight:700}#minimap{border-radius:50%;position:absolute;bottom:3.4vh;right:3vw}#dark{pointer-events:none;opacity:0;background:#000;position:fixed;inset:0}#title{--u:min(1vh, 1.25vw);--menu-w:calc(var(--u) * 76);background:linear-gradient(to top, #1f6fd1 0 1.2vh, #1f9d55 1.2vh 2.4vh, #7b3fc4 2.4vh 3.6vh, #f08a1c 3.6vh 4.8vh, var(--lob-veil) 4.8vh);align-items:flex-start}#title>*{box-sizing:border-box;width:var(--menu-w);margin-left:calc(var(--lane-x,50%) - var(--menu-w) / 2)}#title h1{padding:0 0 calc(var(--u) * .6);color:var(--lob-white);font-size:calc(var(--u) * 10);letter-spacing:.02em;white-space:nowrap;overflow-wrap:break-word;-webkit-text-stroke:calc(var(--u) * 1.1) var(--lob-ink);paint-order:stroke fill;min-width:0;text-shadow:0 calc(var(--u) * .7) calc(var(--u) * 2.2) var(--lob-shadow-deep);margin-top:0;margin-bottom:0;font-weight:900;line-height:1.1}#title .names{padding:0 0 calc(var(--u) * 1.4);color:var(--lob-rule);font-size:calc(var(--u) * 2.6);letter-spacing:.22em;margin-top:0;margin-bottom:0;font-weight:800;line-height:1.3}#title .pitch{padding:0 0 calc(var(--u) * 1);color:var(--lob-white);font-size:calc(var(--u) * 4.6);text-wrap:balance;word-break:auto-phrase;-webkit-text-stroke:calc(var(--u) * .7) var(--lob-ink);paint-order:stroke fill;text-shadow:0 calc(var(--u) * .4) calc(var(--u) * 1.4) var(--lob-shadow-deep);margin-top:0;margin-bottom:0;font-weight:900;line-height:1.28}#title .menu{margin-top:calc(var(--u) * 2.4);flex-direction:column;align-items:stretch;display:flex}#title .menu .cap{padding:calc(var(--u) * .5) calc(var(--u) * 1.4);background:var(--lob-glass);color:var(--lob-dim);font-size:calc(var(--u) * 2.1);align-self:flex-start;font-weight:700;line-height:1.3}#title .menu.focus .cap{color:var(--lob-rule)}#title .menu.focus .cap:before{content:"";clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;width:.6em;height:.7em;margin-right:.4em;display:inline-block}#title .row{box-shadow:0 calc(var(--u) * .5) calc(var(--u) * 1.4) var(--lob-shadow);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:0;margin:0;display:grid}#title button{padding:calc(var(--u) * 1.5) calc(var(--u) * .5);background:var(--lob-glass);color:var(--lob-white);font-size:calc(var(--u) * 2.7);white-space:nowrap;border:0;border-radius:0;font-weight:800;line-height:1.2;position:relative}#title button+button{box-shadow:inset calc(var(--u) * .2) 0 0 var(--lob-line)}#title button:hover{background:var(--lob-glass-up)}#title button:active{transform:translateY(calc(var(--u) * .2))}#title button:focus-visible{outline:calc(var(--u) * .4) solid var(--lob-white);outline-offset:calc(var(--u) * .3);z-index:1}#title button:disabled{color:var(--lob-dim);cursor:not-allowed}#title .menu.focus button.sel{background:var(--lob-rule);color:var(--lob-ink-on-rule);box-shadow:none}#title .menu:not(.focus) button.sel{background:var(--lob-glass);color:var(--lob-rule);box-shadow:inset 0 calc(var(--u) * -.55) 0 var(--lob-rule)}#title .hint{margin-top:calc(var(--u) * 2.4);padding:calc(var(--u) * 1) calc(var(--u) * 2);background:var(--lob-glass-thin);color:var(--lob-white);font-size:calc(var(--u) * 2);text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .5) var(--lob-shadow-deep);justify-content:space-between;margin-bottom:0;font-weight:700;line-height:1.4;display:flex}#title .hint span+span{padding-left:calc(var(--u) * 2);border-left:calc(var(--u) * .2) solid var(--lob-line)}#title .keys{grid-template-columns:calc(var(--u) * 18) minmax(0, 1fr);gap:calc(var(--u) * .7) calc(var(--u) * 2);padding:calc(var(--u) * 1.6) calc(var(--u) * 2);background:var(--lob-glass-thin);color:var(--lob-text);font-size:calc(var(--u) * 1.9);text-align:left;text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .5) var(--lob-shadow-deep);margin-top:0;line-height:1.4;display:grid}#title .keys>span:nth-child(odd){color:var(--lob-rule);text-align:right;font-weight:700}#title .keys>span>span{display:block}#title details{background:var(--lob-glass-thin);text-align:left}#title details .keys{background:0 0;padding-top:0}#title summary{padding:calc(var(--u) * .9) calc(var(--u) * 2);border-top:calc(var(--u) * .2) solid var(--lob-line);color:var(--lob-white);font-size:calc(var(--u) * 1.9);cursor:pointer;text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .5) var(--lob-shadow-deep);justify-content:center;align-items:center;gap:.5em;font-weight:700;line-height:1.4;list-style:none;display:flex}#title summary::-webkit-details-marker{display:none}#title summary:before{content:"";clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;width:.6em;height:.7em}#title details[open] summary:before{transform:rotate(90deg)}#title summary:hover{color:var(--lob-rule)}#title summary:focus-visible{outline:calc(var(--u) * .4) solid var(--lob-white);outline-offset:calc(var(--u) * -.4)}.screen{text-align:center;background:#0c0e14c7;flex-direction:column;justify-content:center;align-items:center}.screen h1{letter-spacing:.08em;color:#f1dc7a;text-shadow:0 .6vh #2c2f37;margin:0 0 1vh;font-size:11vh}.screen h2{margin:0 0 1.5vh;font-size:8vh}.screen p{color:#e9e3c8;margin:.6vh 0;font-size:2.9vh}.screen .dim{color:#b9b08a;font-size:2.4vh}.row{justify-content:center;gap:1.6vh;margin:2.4vh 0 1vh;display:flex}button{font:inherit;color:#f6f3e6;cursor:pointer;background:#23262e;border:.35vh solid #4a4f5c;border-radius:1vh;padding:1.1vh 3vh;font-size:3vh;font-weight:700}button.sel{color:#15161a;background:#f1dc7a;border-color:#f1dc7a}button.go{background:#d42a22;border-color:#d42a22;margin-top:2vh;padding:1.4vh 5vh;font-size:3.6vh}#intro{pointer-events:none;background:#0c0e1473}#intro h2{text-shadow:0 .5vh #00000080;font-size:9vh}.pred{color:#ff5a4e}.food{color:#fff}#labels{pointer-events:none;justify-content:center;align-items:flex-end;gap:24vw;padding-bottom:8vh;font-size:4.5vh;font-weight:800}</style>
+  <script type="module" crossorigin src="./assets/index-CUoGxbLV.js"></script>
 </head>
 <body>
 <div id="stage"></div>
 
 <div id="hud" class="layer">
   <div id="board">
-    <div class="side pol">체이서</div>
+    <div class="side pol">チェイサー</div>
     <div id="clock">5:00</div>
     <div id="cut" aria-live="polite"></div>
-    <div class="side thf">타임 테이커<span id="batons"></span></div>
+    <div class="side thf">タイムテイカー<span id="batons"></span></div>
   </div>
   <canvas id="minimap"></canvas>
 </div>
@@ -24,38 +24,38 @@
 <div id="dark"></div>
 
 <div id="title" class="layer screen">
-  <h1>타임테이커</h1>
-  <p class="names"><span lang="en">TIME TAKER</span> · <span lang="ja">タイムテイカー</span></p>
-  <p class="pitch">바닥, 벽, 천장을 오가며 쫓고 도망치는 3분 승부</p>
+  <h1>タイムテイカー</h1>
+  <p class="names"><span lang="en">TIME TAKER</span></p>
+  <p class="pitch">床・壁・天井を走り、追いつ追われつの3分勝負</p>
   <div class="menu" id="diffRow">
-    <span class="cap">CPU 난이도</span>
+    <span class="cap">CPUの強さ</span>
     <div class="row" id="diffs">
-      <button data-diff="easy">쉬움</button>
-      <button data-diff="mid">중간</button>
-      <button data-diff="hard">어려움</button>
+      <button data-diff="easy">やさしい</button>
+      <button data-diff="mid">ふつう</button>
+      <button data-diff="hard">むずかしい</button>
     </div>
   </div>
   <div class="menu" id="playRow">
-    <span class="cap">플레이</span>
+    <span class="cap">プレイ</span>
     <div class="row" id="plays">
-      <button data-play="predator">체이서로 플레이</button>
-      <button data-play="food">타임 테이커로 플레이</button>
-      <button data-play="random">랜덤으로 플레이</button>
+      <button data-play="predator">チェイサー</button>
+      <button data-play="food">タイムテイカー</button>
+      <button data-play="random">ランダム</button>
     </div>
   </div>
-  <p class="hint"><span>↑ ↓ 로 줄 고르기</span><span>← → 로 고르기</span><span>Enter 로 시작</span><span>상대는 CPU</span></p>
+  <p class="hint"><span>↑ ↓ で行を選ぶ</span><span>← → で選ぶ</span><span>Enter でスタート</span><span>相手はCPU</span></p>
   <div class="keys">
-    <span>W A S D / 방향키</span><span>이동</span>
-    <span>스페이스</span><span>가까운 벽으로 순간이동</span>
+    <span>W A S D / 矢印キー</span><span>移動</span>
+    <span>スペース</span><span>近い壁へ瞬間移動</span>
   </div>
   <details id="moreKeys">
-    <summary>조작 더 보기</summary>
+    <summary>操作をもっと見る</summary>
     <div class="keys">
-      <span>스페이스</span><span>복도 한가운데서는 안 됨</span>
-      <span>좌우 키 + 스페이스</span><span>그쪽 벽으로 순간이동</span>
-      <span>벽 위에서</span><span><span>앞뒤로 달리고, 벽 쪽 키로 오르고 반대쪽 키로 내려감</span><span>위쪽에서 스페이스는 천장, 아래쪽에서 스페이스는 바닥</span></span>
-      <span>게임패드</span><span>왼쪽 스틱으로 이동, A 버튼으로 순간이동</span>
-      <span>Esc / P</span><span><span>일시 정지</span><span>로비로 돌아가기</span></span>
+      <span>スペース</span><span>通路の真ん中では使えない</span>
+      <span>左右キー + スペース</span><span>その方向の壁へ瞬間移動</span>
+      <span>壁の上で</span><span><span>前後に走り、壁側のキーで登り、反対側のキーで降りる</span><span>上のほうでスペースを押すと天井へ、下のほうで押すと床へ</span></span>
+      <span>ゲームパッド</span><span>左スティックで移動、Aボタンで瞬間移動</span>
+      <span>Esc / P</span><span><span>一時停止</span><span>ロビーに戻る</span></span>
     </div>
   </details>
 </div>
@@ -66,28 +66,28 @@
 </div>
 
 <div id="pause" class="layer screen">
-  <h2>일시 정지</h2>
-  <button class="go" id="resumeBtn">Esc / P: 계속하기</button>
-  <button id="quitBtn">T: 로비로 돌아가기</button>
+  <h2>一時停止</h2>
+  <button class="go" id="resumeBtn">Esc / P：続ける</button>
+  <button id="quitBtn">T：ロビーに戻る</button>
 </div>
 
 <div id="results" class="layer screen">
   <h2 id="resHead"></h2>
   <p id="resWhy"></p>
   <div class="stats" id="resStats">
-    <div><b id="statTime">0:00</b><span>버틴 시간</span></div>
-    <div><b id="statMoves">0번</b><span>면을 옮긴 횟수</span></div>
-    <div><b id="statBatons">0개</b><span>잃은 바톤</span></div>
-    <div><b id="statWatches">0개</b><span>먹은 시계</span></div>
+    <div><b id="statTime">0:00</b><span>逃げた時間</span></div>
+    <div><b id="statMoves">0回</b><span>面を移った回数</span></div>
+    <div><b id="statBatons">0本</b><span>失ったバトン</span></div>
+    <div><b id="statWatches">0個</b><span>取った時計</span></div>
   </div>
   <p class="dim" id="resStat"></p>
   <div class="row">
-    <button class="go" id="againBtn">Enter 로 다시 하기</button>
+    <button class="go" id="againBtn">Enter でもう一度</button>
   </div>
-  <button id="toTitleBtn">T: 타이틀로</button>
+  <button id="toTitleBtn">T：タイトルへ</button>
 </div>
 
-<div id="labels" class="layer"><span class="pred">체이서</span><span class="food">타임 테이커</span></div>
+<div id="labels" class="layer"><span class="pred">チェイサー</span><span class="food">タイムテイカー</span></div>
 
 </body>
 </html>
